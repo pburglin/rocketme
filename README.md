@@ -1,73 +1,92 @@
-# React + TypeScript + Vite
+# RocketMe 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A secure, local-only contact sharing PWA (Progressive Web App). Share your contact information with others without relying on cloud services — all data is encrypted and stored locally on your device.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **🔒 AES-256 Encryption** - All contact data is encrypted with your password before storage
+- **📱 PWA-Ready** - Install as a native app on iOS and Android
+- **🌐 Local-Only** - No cloud dependencies. Your data never leaves your device
+- **📤 Easy Sharing** - Generate shareable contact cards
+- **🎨 Dark Mode** - Toggle between light and dark themes
 
-## React Compiler
+## Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# Install dependencies
+npm install
 
-## Expanding the ESLint configuration
+# Start development server
+npm run dev
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Build for production
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## How It Works
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Creating Your Profile
+1. Set a password to encrypt your data
+2. Enter your contact information (name, email, phone, etc.)
+3. Your data is encrypted with AES-256 and stored in localStorage
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Sharing Your Contact
+1. Go to the "Me" page to view your contact card
+2. Click to share via iOS/Android share sheet
+3. Recipients receive your decrypted contact information
+
+### Receiving Contacts
+1. Go to the "Connect" page
+2. Enter a contact card (or scan if supported)
+3. Contacts are stored locally and encrypted
+
+## Security
+
+- **Encryption:** AES-256 (via CryptoJS)
+- **Key Derivation:** Password-based (user-provided)
+- **Storage:** Browser localStorage only
+- **No External Calls:** Zero network requests for data storage
+
+Your password is never stored. If you forget it, your data cannot be recovered.
+
+## Architecture
+
 ```
+src/
+├── components/
+│   └── Footer.tsx       # Navigation footer
+├── context/
+│   └── AppContext.tsx   # Global app state
+├── pages/
+│   ├── About.tsx        # App information
+│   ├── Connect.tsx      # Receive contacts
+│   ├── Contacts.tsx     # View saved contacts
+│   ├── Me.tsx          # Your contact card
+│   └── Settings.tsx    # App settings
+├── utils/
+│   └── crypto.ts        # AES-256 encryption utilities
+├── App.tsx             # Main app with routing
+└── main.tsx            # Entry point
+```
+
+## Tech Stack
+
+- **Framework:** React 18 + TypeScript
+- **Build Tool:** Vite
+- **Encryption:** CryptoJS (AES-256)
+- **Routing:** React Router
+- **PWA:** Vite PWA Plugin
+- **Styling:** CSS (custom + dark mode support)
+
+## Local-Only Design
+
+RocketMe is explicitly designed as a **local-only application**:
+- ❌ No cloud storage
+- ❌ No external API calls for data
+- ❌ No account registration required
+- ✅ Data stored in browser localStorage
+- ✅ Optional: Export/Import encrypted backup files
+
+## License
+
+MIT
